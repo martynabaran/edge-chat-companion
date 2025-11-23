@@ -72,17 +72,14 @@ def generate():
         
         # Generate response
         logging.info(f"Generating response for: {prompt[:50]}...")
-        start_time = time.time()
-        # response = handler.prompt(prompt)
-        response = handler.prompt(user_input=prompt)
-        end_time = time.time()
+        response_data = handler.prompt(user_input=prompt)
         
-        response_time = end_time - start_time
-        logging.info(f"Response generated in {response_time:.3f}s")
+        logging.info(f"Response generated in {response_data['response_time']:.3f}s")
         
         return jsonify({
-            "response": response,
-            "response_time": response_time,
+            "response": response_data["text"],
+            "response_time": response_data["response_time"],
+            "metadata": response_data["metadata"],
             "model": model_key
         })
         

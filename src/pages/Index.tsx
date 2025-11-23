@@ -15,6 +15,13 @@ interface Message {
   responseTime?: number;
 }
 
+interface ModelMetadata {
+  architecture: string;
+  model_name: string;
+  model_params: string;
+  quantization_version: string;
+}
+
 const models = [
   { value: "llama-2-7b", label: "Llama 2 7B Chat (Q2_K)" },
   { value: "tinyllama-1.1b", label: "TinyLlama 1.1B Chat (Q2_K)" },
@@ -26,6 +33,7 @@ const Index = () => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [apiUrl] = useState("http://localhost:5000"); // Python Flask backend URL
+  const [modelMetadata, setModelMetadata] = useState<ModelMetadata | null>(null);
 
   const handleSend = async () => {
     if (!selectedModel) {
@@ -76,6 +84,7 @@ const Index = () => {
       };
 
       setMessages((prev) => [...prev, assistantMessage]);
+      setModelMetadata(data.metadata);
       toast.success(`Response generated in ${responseTime.toFixed(2)}s`);
     } catch (error) {
       console.error("Error:", error);
@@ -94,7 +103,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted p-4 md:p-8">
-      <div className="max-w-5xl mx-auto space-y-6">
+      <div className="max-w-7xl mx-auto space-y-6">
         {/* Header */}
         <div className="text-center space-y-2">
           <div className="flex items-center justify-center gap-2">
@@ -136,8 +145,10 @@ const Index = () => {
           </CardContent>
         </Card>
 
-        {/* Chat Area */}
-        <Card className="border-2">
+        {/* Main Content Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Chat Area */}
+          <Card className="border-2 lg:col-span-2">
           <CardHeader>
             <CardTitle className="text-lg">Conversation</CardTitle>
           </CardHeader>
@@ -211,6 +222,40 @@ const Index = () => {
             </div>
           </CardContent>
         </Card>
+
+        {/* Model Info Panel */}
+        <Card className="border-2">
+          <CardHeader>
+            <CardTitle className="text-lg">Model Information</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {modelMetadata ? (
+              <div className="space-y-3">
+                <div className="space-y-1">
+                  <p className="text-sm font-medium text-muted-foreground">Architecture</p>
+                  <p className="text-sm font-mono bg-muted px-3 py-2 rounded">{modelMetadata.architecture}</p>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-sm font-medium text-muted-foreground">Model Name</p>
+                  <p className="text-sm font-mono bg-muted px-3 py-2 rounded">{modelMetadata.model_name}</p>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-sm font-medium text-muted-foreground">Parameters</p>
+                  <p className="text-sm font-mono bg-muted px-3 py-2 rounded">{modelMetadata.model_params}</p>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-sm font-medium text-muted-foreground">Quantization</p>
+                  <p className="text-sm font-mono bg-muted px-3 py-2 rounded">{modelMetadata.quantization_version}</p>
+                </div>
+              </div>
+            ) : (
+              <div className="flex items-center justify-center h-32 text-muted-foreground">
+                <p className="text-sm text-center">Model info will appear here after generating a response</p>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+        </div>
       </div>
     </div>
   );
