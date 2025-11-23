@@ -30,11 +30,28 @@ class LLMHandler():
     #     prompt = PromptTemplate(template=self.prompt_template, input_variables=["question"])
     #     chain = prompt | self.llm | StrOutputParser()
     #     chain.invoke({"question": user_input}, config={})
-    def prompt(self, user_input: str) -> str:
+    def prompt(self, user_input: str) -> dict:
+        import time
         prompt_obj = PromptTemplate(template=self.prompt_template, input_variables=["question"])
         chain = prompt_obj | self.llm | StrOutputParser()
+        
+        start_time = time.time()
         result = chain.invoke({"question": user_input}, config={})
-        return result
+        end_time = time.time()
+        response_time = end_time - start_time
+        
+        model_metadata = {
+            "architecture": getattr(self.llm.model, "architecture", "unknown"),
+            "model_name": getattr(self.llm.model, "name", "unknown"),
+            "model_params": getattr(self.llm.model, "params", "unknown"),
+            "quantization_version": getattr(self.llm.model, "quantization_version", "unknown")
+        }
+        
+        return {
+            "text": result,
+            "metadata": model_metadata,
+            "response_time": response_time
+        }
 
 
 class StreamingCallbackHandler(StreamingStdOutCallbackHandler):
