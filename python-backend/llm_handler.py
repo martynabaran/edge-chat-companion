@@ -25,11 +25,16 @@ class LLMHandler():
             verbose=True,
         )
 
-    def prompt(self, user_input: str):
-        """ Give LLM an input prompt """
-        prompt = PromptTemplate(template=self.prompt_template, input_variables=["question"])
-        chain = prompt | self.llm | StrOutputParser()
-        chain.invoke({"question": user_input}, config={})
+    # def prompt(self, user_input: str):
+    #     """ Give LLM an input prompt """
+    #     prompt = PromptTemplate(template=self.prompt_template, input_variables=["question"])
+    #     chain = prompt | self.llm | StrOutputParser()
+    #     chain.invoke({"question": user_input}, config={})
+    def prompt(self, user_input: str) -> str:
+        prompt_obj = PromptTemplate(template=self.prompt_template, input_variables=["question"])
+        chain = prompt_obj | self.llm | StrOutputParser()
+        result = chain.invoke({"question": user_input}, config={})
+        return result
 
 
 class StreamingCallbackHandler(StreamingStdOutCallbackHandler):

@@ -73,7 +73,8 @@ def generate():
         # Generate response
         logging.info(f"Generating response for: {prompt[:50]}...")
         start_time = time.time()
-        response = handler.prompt(prompt)
+        # response = handler.prompt(prompt)
+        response = handler.prompt(user_input=prompt)
         end_time = time.time()
         
         response_time = end_time - start_time
