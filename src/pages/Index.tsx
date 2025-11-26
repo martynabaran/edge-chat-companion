@@ -15,11 +15,24 @@ interface Message {
   responseTime?: number;
 }
 
+// interface ModelMetadata {
+//   architecture: string;
+//   model_name: string;
+//   model_params: string;
+//   quantization_version: string;
+// }
 interface ModelMetadata {
-  architecture: string;
+  model_file: string;
+  model_file_name: string;
   model_name: string;
-  model_params: string;
-  quantization_version: string;
+  params: string;
+  model_type: string;
+  version: string;
+  quantization: string;
+  format: string;
+  architecture: string;
+  context_length: number | string;
+  num_layers: number | string;
 }
 
 const models = [
@@ -231,7 +244,7 @@ const Index = () => {
           <CardContent className="space-y-4">
             {modelMetadata ? (
               <div className="space-y-3">
-                <div className="space-y-1">
+                {/* <div className="space-y-1">
                   <p className="text-sm font-medium text-muted-foreground">Architecture</p>
                   <p className="text-sm font-mono bg-muted px-3 py-2 rounded">{modelMetadata.architecture}</p>
                 </div>
@@ -246,7 +259,70 @@ const Index = () => {
                 <div className="space-y-1">
                   <p className="text-sm font-medium text-muted-foreground">Quantization</p>
                   <p className="text-sm font-mono bg-muted px-3 py-2 rounded">{modelMetadata.quantization_version}</p>
-                </div>
+                </div> */}
+                {/* Model Name */}
+        <div className="space-y-1">
+          <p className="text-sm font-medium text-muted-foreground">Model Name</p>
+          <p className="text-sm font-mono bg-muted px-3 py-2 rounded">
+            {modelMetadata.model_name}
+          </p>
+        </div>
+
+        {/* Architecture
+        <div className="space-y-1">
+          <p className="text-sm font-medium text-muted-foreground">Architecture</p>
+          <p className="text-sm font-mono bg-muted px-3 py-2 rounded">
+            {modelMetadata.architecture}
+          </p>
+        </div> */}
+
+        {/* Parameters */}
+        <div className="space-y-1">
+          <p className="text-sm font-medium text-muted-foreground">Parameters</p>
+          <p className="text-sm font-mono bg-muted px-3 py-2 rounded">
+            {modelMetadata.params}
+          </p>
+        </div>
+
+        {/* Model Type */}
+        <div className="space-y-1">
+          <p className="text-sm font-medium text-muted-foreground">Model Type</p>
+          <p className="text-sm font-mono bg-muted px-3 py-2 rounded">
+            {modelMetadata.model_type}
+          </p>
+        </div>
+
+        {/* Version */}
+        <div className="space-y-1">
+          <p className="text-sm font-medium text-muted-foreground">Version</p>
+          <p className="text-sm font-mono bg-muted px-3 py-2 rounded">
+            {modelMetadata.version}
+          </p>
+        </div>
+
+        {/* Quantization */}
+        <div className="space-y-1">
+          <p className="text-sm font-medium text-muted-foreground">Quantization</p>
+          <p className="text-sm font-mono bg-muted px-3 py-2 rounded">
+            {modelMetadata.quantization}
+          </p>
+        </div>
+
+        {/* Context Length */}
+        <div className="space-y-1">
+          <p className="text-sm font-medium text-muted-foreground">Context Length</p>
+          <p className="text-sm font-mono bg-muted px-3 py-2 rounded">
+            {modelMetadata.context_length}
+          </p>
+        </div>
+
+        {/* Layers
+        <div className="space-y-1">
+          <p className="text-sm font-medium text-muted-foreground">Number of Layers</p>
+          <p className="text-sm font-mono bg-muted px-3 py-2 rounded">
+            {modelMetadata.num_layers}
+          </p>
+        </div> */}
               </div>
             ) : (
               <div className="flex items-center justify-center h-32 text-muted-foreground">
